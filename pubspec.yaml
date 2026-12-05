@@ -1,0 +1,42 @@
+name: acl_plus
+description: Aurora Craft Launcher + (ACL+) - Flutter 重写版
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # QML Icon.qml 的线性 SVG 图标，用 srcIn 上色还原 MultiEffect 效果
+  flutter_svg: ^2.0.10
+  # M2 微软登录：打开系统浏览器 + PKCE SHA-256
+  crypto: ^3.0.3
+  # 3D 皮肤页后续用 WebView 嵌入；本次仅预置依赖，尚未使用
+  webview_flutter: ^4.10.0
+  # M3 版本安装：解压 natives（LWJGL 等原生库）
+  archive: ^3.6.1
+  # Mod 前置检测：jar 内路径拼接
+  path: ^1.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/
+    - assets/icons/
+    - assets/images/
+
+  fonts:
+    - family: MiSans
+      fonts:
+        - asset: assets/fonts/MiSans-Regular.otf
+        - asset: assets/fonts/MiSans-Bold.otf
+          weight: 700
