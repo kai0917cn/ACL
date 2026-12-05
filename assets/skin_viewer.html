@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+        canvas { width: 100%; height: 100%; display: block; }
+        #hint {
+            position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+            color: #9aa7a4; font: 14px "Microsoft YaHei", sans-serif; text-align: center; padding: 24px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="skin_container"></canvas>
+    <div id="hint">3D 引擎未找到（assets/skinview3d.bundle.js），请确认资源已打包</div>
+
+    <!-- 纯本地引用：Flutter 会把 assets/ 整体放进 flutter_assets，相对路径可直接命中 -->
+    <script src="./skinview3d.bundle.js"></script>
+    <script>
+        const canvas = document.getElementById('skin_container');
+        let viewer = null;
+        let pendingSkin = '';
+
+        function applySkin(url) {
+            if (!viewer || !url) return;
+            viewer.loadSkin(url).then(function () {
+                viewer.render();
+            }).catch(function (e) {
+                console.warn('皮肤加载失败: ', e);
+            });
+        }
+
+        // 供 Flutter 通过 runJavaScript 调用；可能早于引擎就绪，先缓存
+        window.updateSkin = function (url) {
+            if (!url) return;
+            pendingSkin = url;
+            applySkin(pendingSkin);
+        };
+
+        if (window.skinview3d) {
+            viewer = new skinview3d.SkinViewer({
+                canvas: canvas,
+                width: canvas.clientWidth || 400,
+                height: canvas.clientHeight || 400
+            });
+            viewer.controls.enableZoom = true;
+            viewer.autoRotate = true;
+
+            window.addEventListener('resize', function () {
+                viewer.setSize(canvas.clientWidth || 400, canvas.clientHeight || 400);
+            });
+
+            window.skinViewerReady = true;
+            applySkin(pendingSkin);
+        } else {
+            document.getElementById('hint').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
